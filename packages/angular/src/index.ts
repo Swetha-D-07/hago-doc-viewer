@@ -1,0 +1,1 @@
+export { HagoDocViewerComponent } from './hago-doc-viewer.component';

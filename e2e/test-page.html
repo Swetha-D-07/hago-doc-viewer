@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #host {
+            height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="host"></div>
+    <script src="/packages/web-component/dist/hago-doc-viewer.min.global.js"></script>
+    <script>
+        HagoDocViewerWC.configureHagoDocViewer({
+            pdfWorkerSrc: location.origin + '/packages/core/dist/pdf.worker.min.mjs',
+        });
+        window.events = [];
+        const NAMES = ['hago-loaded', 'hago-error', 'hago-pagechange', 'hago-themechange'];
+        const ATTRS = ['mime-type', 'file-name', 'max-file-size', 'text-encoding', 'password', 'theme'];
+
+        // o: { url?, as?: 'url'|'blob'|'bytes'|'buffer', mime?, bytes?: number[], attrs?: {} }
+        window.openDoc = async (o) => {
+            document.getElementById('v')?.remove();
+            window.events.length = 0;
+            const v = document.createElement('hago-doc-viewer');
+            v.id = 'v';
+            for (const a of ATTRS) v.removeAttribute(a);
+            for (const [k, val] of Object.entries(o.attrs || {})) v.setAttribute(k, val);
+            NAMES.forEach((n) => v.addEventListener(n, (e) => window.events.push({ name: n, detail: e.detail })));
+
+            const as = o.as || 'url';
+            let src;
+            if (as === 'url') src = o.url;
+            else {
+                const raw = o.url ? await (await fetch(o.url)).arrayBuffer() : new Uint8Array(o.bytes || []).buffer;
+                src = as === 'blob' ? new Blob([raw], { type: o.mime || '' })
+                    : as === 'buffer' ? raw
+                        : new Uint8Array(raw);
+            }
+            v.src = src;
+            document.getElementById('host').appendChild(v);
+        };
+    </script>
+</body>
+
+</html>

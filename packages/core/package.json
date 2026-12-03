@@ -1,0 +1,62 @@
+{
+  "name": "@hago-doc-viewer/core",
+  "version": "0.1.0",
+  "description": "Lightweight framework-agnostic document viewer for PDF, DOCX, XLSX, images, TIFF, text, and ZIP",
+  "license": "MIT",
+  "author": "Swetha-D-07 <swethakpk2018@gmail.com>",
+  "keywords": [
+    "document-viewer",
+    "doc-viewer",
+    "pdf-viewer",
+    "docx",
+    "xlsx",
+    "tiff",
+    "preview"
+  ],
+  "homepage": "https://github.com/Swetha-D-07/hago-doc-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/Swetha-D-07/hago-doc-viewer/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swetha-D-07/hago-doc-viewer.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./pdf.worker.min.mjs": "./dist/pdf.worker.min.mjs"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {
+    "docx-preview": "^0.4.1",
+    "exceljs": "^4.4.0",
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "^4.10.38",
+    "utif2": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

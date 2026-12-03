@@ -1,0 +1,60 @@
+{
+  "name": "@hago-doc-viewer/react",
+  "version": "0.1.0",
+  "description": "React wrapper for @hago-doc-viewer/core document preview library",
+  "license": "MIT",
+  "author": "Swetha-D-07 <swethakpk2018@gmail.com>",
+  "keywords": [
+    "react",
+    "document-viewer",
+    "pdf-viewer",
+    "docx",
+    "xlsx",
+    "preview"
+  ],
+  "homepage": "https://github.com/Swetha-D-07/hago-doc-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/Swetha-D-07/hago-doc-viewer/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swetha-D-07/hago-doc-viewer.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@hago-doc-viewer/core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --external react"
+  }
+}

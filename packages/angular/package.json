@@ -1,0 +1,46 @@
+{
+  "name": "@hago-doc-viewer/angular",
+  "version": "0.1.0",
+  "description": "Standalone Angular wrapper for @hago-doc-viewer/core document preview library",
+  "license": "MIT",
+  "author": "Swetha-D-07 <swethakpk2018@gmail.com>",
+  "keywords": [
+    "angular",
+    "document-viewer",
+    "pdf-viewer",
+    "docx",
+    "xlsx",
+    "preview"
+  ],
+  "homepage": "https://github.com/Swetha-D-07/hago-doc-viewer#readme",
+  "bugs": {
+    "url": "https://github.com/Swetha-D-07/hago-doc-viewer/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Swetha-D-07/hago-doc-viewer.git",
+    "directory": "packages/angular"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17.0.0"
+  },
+  "dependencies": {
+    "@hago-doc-viewer/core": "^0.1.0",
+    "tslib": "^2.6.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^18.0.0",
+    "@angular/compiler": "^18.0.0",
+    "@angular/compiler-cli": "^18.0.0",
+    "@angular/core": "^18.0.0",
+    "ng-packagr": "^18.0.0",
+    "typescript": "~5.5.0"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json"
+  }
+}

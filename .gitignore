@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs & packed tarballs
+dist/
+*.tsbuildinfo
+*.tgz
+
+# Local playground
+playground/
+
+# Caches & test outputs
+.angular/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+e2e/fixtures/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
